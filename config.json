@@ -1,0 +1,7 @@
+{
+  "FILE_INPUT_DIR": "data",
+  "OUT_DIR": "plots",
+  "TREE_NAME": "SimpleMiniSNTupler/DDTree",
+  "FILE_TEMPLATE": "sNTuple_2024_SMuon_{mass}_{ctau}_0.root",
+  "CATEGORIES": ["HYB", "dTMS-dTMS"]
+}
