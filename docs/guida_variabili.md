@@ -9,6 +9,10 @@ Tipi di muone:
 
 **Convenzione:** chiamiamo **dTMS** un muone che è un TMS *oppure* un DGL. Purtroppo nel codice e nei nomi dei branch spesso per semplicità si usa il termine TMS per indicare un dTMS.
 
+Categorie di dimuone:
+- **HYB** (DSA-dTMS): un muone DSA e un muone dTMS.
+- **dTMS-dTMS**: entrambi i muoni sono dTMS. Nel codice e nei nomi delle cartelle questa categoria spesso è indicata semplicemente `TMS`.
+
 
 ## Variabili della coppia (uno scalare per evento)
 
@@ -34,7 +38,6 @@ Dice da quale ricostruzione proviene il muone, cioè se il DSA iniziale è stato
 | `2` | Il DSA è stato sostituito da un TMS perché non esisteva un DGL |
 | `3` | Il DSA è stato sostituito da un TMS perché era migliore del DGL |
 
-Nella categoria **HYB** un muone ha sempre `REP_id = 0` (il DSA) e l'altro ha `1`, `2` o `3`. Nella categoria **TMS** entrambi i muoni hanno `1`, `2` o `3`.
 
 ### `dim_rank_type_sorted` (un valore per muone)
 
@@ -60,7 +63,7 @@ Dall'immagine si vede che cos'è il parametro d'impatto trasverso $d_0$: la dist
 
 <img src="../images/decay_diagram.png" alt="Parametro d'impatto d0 e distanza Lxy" width="500">
 
-## Categoria HYB (un DSA + un dTMS)
+## Categoria HYB (DSA-dTMS)
 
 Le variabili del muone DSA sono in `dim_dsa_*`, quelle del muone dTMS in `dim_tms_*`. Hanno lo stesso significato per i due muoni e sono scalari (un valore per evento).
 
@@ -80,7 +83,7 @@ Le variabili del muone DSA sono in `dim_dsa_*`, quelle del muone dTMS in `dim_tm
 | `trackIso` | Isolamento calcolato con le sole tracce cariche |
 | `time` (solo DSA) | Tempo di arrivo del muone nelle camere [ns]. Utile contro i cosmici e i muoni fuori tempo. |
 
-## Categoria TMS (dTMS + dTMS)
+## Categoria dTMS-dTMS
 
 Qui i branch sono **array di lunghezza 2**, un valore per muone. I muoni sono ordinati per carica:
 
@@ -90,6 +93,9 @@ Qui i branch sono **array di lunghezza 2**, un valore per muone. I muoni sono or
 | Coppia dello stesso segno | ordine casuale | |
 
 Per esempio, in una coppia di segno opposto `dim_pt[:, 0]` è il $p_T$ del muone positivo. Per la distribuzione di tutti i muoni basta appiattire l'array.
+
+> Attenzione
+> Le variabili di carica (`dim_charge`, `dim_charge_1`, `dim_charge_2`) **non** seguono l'ordinamento descritto sopra: `dim_charge[:, 0]` non corrisponde necessariamente a `dim_pt[:, 0]`. Meglio non usarle per il singolo muone. Usare solo per il segno della coppia: `dim_charge_1 * dim_charge_2 == -1` per una coppia di segno opposto (OS), `== +1` per lo stesso segno (SS).
 
 ### Cinematica e parametri d'impatto
 

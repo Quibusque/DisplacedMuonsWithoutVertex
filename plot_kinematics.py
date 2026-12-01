@@ -45,5 +45,5 @@ if __name__ == "__main__":
         range=(0, 1000),
         nbins=50,
         logy=False,
-        title=f"TMS, $m$ = {MASS} GeV",
+        title=f"dTMS-dTMS, $m$ = {MASS} GeV",
     )
