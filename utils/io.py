@@ -1,7 +1,14 @@
+import json
+
 import pandas as pd
 import uproot
 
-from config import FILE_INPUT_DIR, FILE_TEMPLATE, TREE_NAME
+with open("config.json", encoding="utf-8") as config_file:
+    config = json.load(config_file)
+
+FILE_INPUT_DIR = config["FILE_INPUT_DIR"]
+FILE_TEMPLATE = config["FILE_TEMPLATE"]
+TREE_NAME = config["TREE_NAME"]
 
 EVENT_ID_BRANCHES = ["evt_run", "evt_lumi", "evt_event"]
 
